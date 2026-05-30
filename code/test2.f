@@ -1,0 +1,15 @@
+       PROGRAM MAXARR
+       INTEGER NUMS(5)
+       INTEGER I, MAXVAL
+       PRINT *, 'INTRODUZA 5 NUMEROS INTEIROS:'
+       DO 10 I = 1, 5
+       READ *, NUMS(I)
+   10  CONTINUE
+       MAXVAL = NUMS(1)
+       DO 20 I = 2, 5
+       IF (NUMS(I) .GT. MAXVAL) THEN
+       MAXVAL = NUMS(I)
+       ENDIF
+   20  CONTINUE
+       PRINT *, 'O MAIOR NUMERO DO ARRAY E: ', MAXVAL
+       END

@@ -1,0 +1,74 @@
+pushi 0	// Alocar variavel simples 'A'
+pushi 0	// Alocar variavel simples 'B'
+pushi 0	// Alocar variavel simples 'C'
+pushi 0	// Alocar variavel simples 'VALIDO'
+start
+pushs "INTRODUZA OS 3 LADOS DO TRIANGULO:"
+writes
+writeln
+read
+atoi
+storeg 0
+read
+atoi
+storeg 1
+read
+atoi
+storeg 2
+pushg 0
+pushi 0
+sup
+pushg 1
+pushi 0
+sup
+and
+pushg 2
+pushi 0
+sup
+and
+storeg 3
+pushg 3
+not
+jz ENDIF1
+pushs "LADOS INVALIDOS. O PROGRAMA VAI PARAR."
+writes
+writeln
+jump LABEL99
+ENDIF1:
+pushg 0
+pushg 1
+equal
+pushg 1
+pushg 2
+equal
+and
+jz ELSE2
+pushs "E UM TRIANGULO EQUILATERO"
+writes
+writeln
+jump ENDIF3
+ELSE2:
+pushg 0
+pushg 1
+equal
+pushg 0
+pushg 2
+equal
+or
+pushg 1
+pushg 2
+equal
+or
+jz ELSE4
+pushs "E UM TRIANGULO ISOSCELES"
+writes
+writeln
+jump ENDIF5
+ELSE4:
+pushs "E UM TRIANGULO ESCALENO"
+writes
+writeln
+ENDIF5:
+ENDIF3:
+LABEL99:
+stop

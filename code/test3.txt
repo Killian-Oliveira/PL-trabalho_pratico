@@ -1,0 +1,57 @@
+pushi 0	// Alocar variavel simples 'N'
+pushi 0	// Alocar variavel simples 'PASSOS'
+start
+pushs "INTRODUZA UM NUMERO INICIAL:"
+writes
+writeln
+read
+atoi
+storeg 0
+pushi 0
+storeg 1
+LABEL10:
+pushg 0
+pushi 1
+sup
+jz ENDIF1
+pushs "VALOR ATUAL: "
+writes
+pushg 0
+writei
+writeln
+pushg 0
+pushi 2
+mod
+pushi 0
+equal
+jz ELSE2
+pushg 0
+pushi 2
+div
+storeg 0
+jump ENDIF3
+ELSE2:
+pushi 3
+pushg 0
+mul
+pushi 1
+add
+storeg 0
+ENDIF3:
+pushg 1
+pushi 1
+add
+storeg 1
+jump LABEL10
+ENDIF1:
+pushs "CHEGOU AO: "
+writes
+pushi 1
+writei
+writeln
+pushs "TOTAL DE PASSOS DEMORADOS: "
+writes
+pushg 1
+writei
+writeln
+stop

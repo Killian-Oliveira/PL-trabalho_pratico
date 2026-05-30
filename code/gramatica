@@ -1,0 +1,84 @@
+<programa> ::= PROGRAM IDEN <bloco_instrucoes> END
+
+<bloco_instrucoes> ::= <bloco_instrucoes> <instrucao_linha>
+                     | <instrucao_linha>
+
+<instrucao_linha> ::= LABEL <comando>
+                    | <comando>
+
+<comando> ::= <declaracao>
+            | <atribuicao>
+            | <io>
+            | <controlo>
+            | CONTINUE
+            | STOP
+
+<declaracao> ::= <tipo> <lista_ids>
+
+<tipo> ::= INTEGER | REAL | LOGICAL
+
+<lista_ids> ::= <lista_ids> ',' <decl_id>
+              | <decl_id>
+
+<decl_id> ::= IDEN
+            | IDEN '(' INT ')'
+
+<atribuicao> ::= IDEN '=' <expressao>
+               | IDEN '(' <expressao> ')' '=' <expressao>
+
+<io> ::= PRINT ASTERISK ',' <lista_print>
+       | READ ASTERISK ',' <lista_read>
+
+<lista_print> ::= <lista_print> ',' <elemento_print>
+                | <elemento_print>
+
+<elemento_print> ::= <expressao>
+                   | STRING
+
+<lista_read> ::= <lista_read> ',' <elemento_read>
+               | <elemento_read>
+
+<elemento_read> ::= IDEN
+                  | IDEN '(' <expressao> ')'
+
+<controlo> ::= GOTO INT 
+             | DO INT IDEN '=' <expressao> ',' <expressao>
+             | IF '(' <expressao> ')' THEN <bloco_instrucoes> ENDIF
+             | IF '(' <expressao> ')' THEN <bloco_instrucoes> ELSE <bloco_instrucoes> ENDIF
+
+<lista_expr> ::= <lista_expr> ',' <expressao>
+               | <expressao>
+
+<expressao> ::= <expr_or>
+
+<expr_or> ::= <expr_or> OR <expr_and>
+            | <expr_and>
+
+<expr_and> ::= <expr_and> AND <expr_not>
+             | <expr_not>
+
+<expr_not> ::= NOT <expr_not>
+             | <expr_relacional>
+
+<expr_relacional> ::= <expr_aritmetica> <op_rel> <expr_aritmetica>
+                    | <expr_aritmetica>
+                    | TRUE
+                    | FALSE
+
+<op_rel> ::= EQ | NE | LT | LE | GT | GE
+
+<expr_aritmetica> ::= <expr_aritmetica> PLUS <termo>
+                    | <expr_aritmetica> MINUS <termo>
+                    | <termo>
+
+<termo> ::= <termo> ASTERISK <fator>
+          | <termo> DIVIDE <fator>
+          | <fator>
+
+<fator> ::= MINUS <fator>
+          | '(' <expressao> ')'
+          | MOD '(' <expressao> ',' <expressao> ')'
+          | IDEN
+          | IDEN '(' <lista_expr> ')'
+          | INT
+          | FLOAT
